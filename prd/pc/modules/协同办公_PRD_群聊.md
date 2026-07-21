@@ -8,8 +8,8 @@
 | 模块名称 | 群聊 |
 | 模块前缀 | GROUP |
 | 所属总览 | [协同办公_PRD_总览.md](../协同办公_PRD_总览.md) |
-| 文档版本 | V1.20-prd-traceability-fix |
-| 更新日期 | 2026-07-10 |
+| 文档版本 | V1.21-websocket-realtime |
+| 更新日期 | 2026-07-19 |
 
 ## 2. 模块目标
 
@@ -46,7 +46,7 @@
 | REQ-GROUP-004 | 查看群成员列表 | active 群成员可查看群成员头像、昵称、账号、角色和加入时间 | 群成员抽屉 | `GET /groups/{groupId}/members` | GroupMember、User | P0 |
 | REQ-GROUP-005 | 邀请好友入群 | 群主可邀请自己的有效好友加入群聊 | 群成员抽屉邀请入口 | `POST /groups/{groupId}/members` | GroupMember、Friendship、FriendRelationSetting | P0 |
 | REQ-GROUP-006 | 移除群成员 | 群主可移除普通成员，被移除成员不可继续发送或查看新消息 | 群成员抽屉移除操作 | `DELETE /groups/{groupId}/members/{memberUserId}` | GroupMember | P1 |
-| REQ-GROUP-007 | 发送群消息 | active 群成员可发送文本、图片、表情、视频、文件和压缩文件群消息 | 群会话页 | `POST /groups/{groupId}/messages` | Message、MessageAttachment、GroupMember | P0 |
+| REQ-GROUP-007 | 发送群消息 | active 群成员可发送文本、图片、表情、视频、文件和压缩文件群消息；文本消息经 WebSocket 获得确认并实时推送给全部在线 active 成员，附件保留 HTTP 上传 | 群会话页 | WebSocket `group-message:send`、附件上传 HTTP | Message、MessageAttachment、GroupMember、REQ-REALTIME-* | P0 |
 | REQ-GROUP-008 | 查看群消息 | 群成员可分页查看群消息，退出/移除/解散后按默认规则只读历史 | 群会话页 | `GET /groups/{groupId}/messages` | Message、GroupMember、Group | P0 |
 | REQ-GROUP-009 | 退出群聊 | 普通成员二次确认后主动退出群聊 | 群设置 / 成员操作区 | `POST /groups/{groupId}/leave` | GroupMember | P0 |
 | REQ-GROUP-010 | 解散群聊 | 群主二次确认后解散群聊，所有成员不可继续发送新消息 | 群设置危险操作区 | `DELETE /groups/{groupId}` | Group、GroupMember、Conversation | P0 |
@@ -191,6 +191,8 @@
 | AC-GROUP-012 | REQ-GROUP-009 | Given 普通成员点击退出群聊 When 二次确认 Then 成员退出群聊并不可继续发送新消息 | 正常 |
 | AC-GROUP-013 | REQ-GROUP-010 | Given 群主点击解散群聊 When 二次确认 Then 群聊解散且所有成员不可继续发送新消息 | 正常 |
 | AC-GROUP-014 | REQ-GROUP-011 | Given 登录态过期 When 创建、邀请、移除、发送、退出或解散群聊 Then 系统提示重新登录并阻止操作 | 权限 |
+| AC-GROUP-015 | REQ-GROUP-007 / REQ-REALTIME-004 / REQ-REALTIME-005 | Given 多名 active 群成员在线 When 一名成员发送合法文本消息 Then 服务端只保存一次并向全部在线 active 成员各推送一次 | 实时 |
+| AC-GROUP-016 | REQ-GROUP-006 / REQ-GROUP-009 / REQ-GROUP-010 / REQ-REALTIME-004 | Given 用户已退出、被移除或群聊已解散 When 群内产生新消息或该用户尝试发送 Then 该用户不再收到新消息且发送被拒绝 | 权限 |
 
 ## 10. 测试场景建议
 
@@ -211,6 +213,8 @@
 | TS-GROUP-013 | REQ-GROUP-010 | 群主解散群聊 | API、UI/E2E |
 | TS-GROUP-014 | REQ-GROUP-005、REQ-GROUP-006、REQ-GROUP-009、REQ-GROUP-010、REQ-GROUP-011 | 重复邀请、重复退出、并发解散等边界操作 | API、集成 |
 | TS-GROUP-015 | REQ-GROUP-011 | 登录态失效、无权限、网络失败 | API、安全测试、UI/E2E |
+| TS-GROUP-016 | REQ-GROUP-007 / REQ-REALTIME-004 / REQ-REALTIME-005 | 多客户端群消息 WebSocket 发送、确认、广播和去重 | WebSocket 集成、E2E |
+| TS-GROUP-017 | REQ-GROUP-006 / REQ-GROUP-009 / REQ-GROUP-010 / REQ-REALTIME-004 | 已退出、被移除和已解散群聊的实时发送与接收权限 | WebSocket 集成、安全测试 |
 
 ## 11. 回归影响
 
