@@ -8,8 +8,8 @@
 | 模块名称 | 会话列表与消息通知 |
 | 需求前缀 | CONVERSATION |
 | 关联总览 | [协同办公_PRD_总览.md](../协同办公_PRD_总览.md) |
-| 文档版本 | V1.17-conversation-notification |
-| 更新日期 | 2026-07-09 |
+| 文档版本 | V1.18-websocket-realtime |
+| 更新日期 | 2026-07-19 |
 
 ### 1.1 版本变更记录
 
@@ -72,7 +72,7 @@
 | REQ-CONVERSATION-004 | 标记会话已读 | 用户打开会话或手动标记已读后，未读数清零并记录最后已读消息 | 会话列表、会话页 | `POST /conversations/{conversationId}/read` | ConversationUserState | P0 |
 | REQ-CONVERSATION-005 | 删除会话列表项 | 用户可删除自己视角下的会话列表项，不删除实际消息；后续新消息或主动发起会话可恢复显示 | 会话列表更多菜单 | `PATCH /conversations/{conversationId}/visibility` | ConversationUserState | P1 |
 | REQ-CONVERSATION-006 | 设置置顶与免打扰 | 用户可对单个会话设置置顶、取消置顶、开启或关闭免打扰，设置仅自己可见 | 会话列表更多菜单 | `PATCH /conversations/{conversationId}/settings` | ConversationUserState | P0/P1 |
-| REQ-CONVERSATION-007 | 接收消息通知 | 新消息到达时按全局通知偏好和会话免打扰策略展示站内通知、桌面通知或角标提醒 | 主页面、系统通知 | `GET/PATCH /notifications/preferences` | NotificationPreference、ConversationUserState | P0/P1 |
+| REQ-CONVERSATION-007 | 接收消息通知 | WebSocket 新消息到达时实时更新会话摘要和排序，并按全局通知偏好和会话免打扰策略展示站内通知、桌面通知或角标提醒 | 主页面、系统通知 | WebSocket `message:new`、`GET/PATCH /notifications/preferences` | NotificationPreference、ConversationUserState、REQ-REALTIME-008 | P0/P1 |
 | REQ-CONVERSATION-008 | 权限与异常保护 | 未登录、登录过期、非会话参与者、被移除群成员或关系失效用户不能查看或操作无权会话 | 全局 | 会话与通知服务 | Conversation、ConversationUserState、GroupMember、Friendship | P0 |
 
 ---
@@ -166,6 +166,7 @@
 | AC-CONVERSATION-012 | REQ-CONVERSATION-007 | Given 用户关闭通知预览 When 收到新消息 Then 通知不展示具体消息内容 | 隐私 |
 | AC-CONVERSATION-013 | REQ-CONVERSATION-008 | Given 未登录或登录过期 When 请求会话列表或通知偏好 Then 系统拒绝并引导重新登录 | 权限 |
 | AC-CONVERSATION-014 | REQ-CONVERSATION-008 | Given 当前用户不是会话参与者 When 操作会话设置或标记已读 Then 系统拒绝且不泄露会话详情 | 权限 |
+| AC-CONVERSATION-015 | REQ-CONVERSATION-002 / REQ-CONVERSATION-003 / REQ-CONVERSATION-007 / REQ-REALTIME-008 | Given 用户停留在主页面 When 收到单聊或群聊实时新消息 Then 对应会话摘要、时间和排序无需刷新即可更新 | 实时 |
 
 ---
 
@@ -187,6 +188,7 @@
 | TS-CONVERSATION-012 | REQ-CONVERSATION-007 | 免打扰、静默时段和关闭预览时通知被正确抑制或脱敏 | 单元/API/UI |
 | TS-CONVERSATION-013 | REQ-CONVERSATION-008 | 未登录、登录过期请求被拒绝 | API/E2E |
 | TS-CONVERSATION-014 | REQ-CONVERSATION-008 | 非参与者无法查看或操作会话 | API/安全测试 |
+| TS-CONVERSATION-015 | REQ-CONVERSATION-002 / REQ-CONVERSATION-003 / REQ-CONVERSATION-007 / REQ-REALTIME-008 | WebSocket 新消息实时更新会话摘要、时间和排序 | 单元、WebSocket 集成、UI/E2E |
 
 ---
 

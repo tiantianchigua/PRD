@@ -6,12 +6,12 @@
 |---|---|
 | 产品名称 | 协同办公 |
 | 产品类型 | 企业即时通讯 / 协同办公客户端 |
-| 当前版本范围 | 登录与注册、主页面、个人信息、添加好友、好友申请处理、通讯录、企业组织通讯录、好友管理、好友消息、群聊、群公告、群文件、会话列表与消息通知、会话分组、全局消息搜索、搜索历史、搜索结果导出、消息已读回执、消息撤回与删除、语音消息 |
+| 当前版本范围 | 登录与注册、主页面、个人信息、添加好友、好友申请处理、通讯录、企业组织通讯录、好友管理、好友消息、群聊、实时通讯、群公告、群文件、共享协作文档、会话列表与消息通知、会话分组、全局消息搜索、搜索历史、搜索结果导出、消息已读回执、消息撤回与删除、语音消息 |
 | 目标用户 | 企业个人用户、团队成员、项目协作者 |
 | 目标平台 | 桌面端优先（Windows / macOS），Web 基础适配 |
 | UI 风格 | Ant Design 5.x，浅色主题 |
-| 文档版本 | V1.28-search-result-export |
-| 更新日期 | 2026-07-12 |
+| 文档版本 | V1.30-shared-xlsx |
+| 更新日期 | 2026-07-20 |
 
 ### 1.1 版本变更记录
 
@@ -41,13 +41,15 @@
 | V1.26-conversation-group | 2026-07-12 | 新增会话分组模块，支持用户私有分组、分组筛选、创建、重命名、删除和移动会话 |
 | V1.27-search-history | 2026-07-12 | 新增搜索历史模块，支持保存、查看、复用、删除单条和清空个人搜索历史 |
 | V1.28-search-result-export | 2026-07-12 | 新增搜索结果导出模块，支持按当前搜索条件导出可见搜索结果摘要 |
+| V1.29-realtime-websocket | 2026-07-19 | 新增实时通讯模块，明确使用 WebSocket 完成单聊和群聊在线收发、鉴权、发送确认、重连及漏消息补拉 |
+| V1.30-shared-xlsx | 2026-07-20 | 新增共享协作文档模块，支持单聊/群聊 XLSX 上传、逐人授权、浏览器内嵌、多人协同编辑、后台版本和离群撤权 |
 
 ### 1.2 维护规则
 
 1. 总览 PRD 只维护产品范围、模块地图、全局规则、全局需求索引和模块链接。
 2. 具体业务规则、页面交互、验收标准和测试关注点写入对应模块 PRD。
 3. 已有 `REQ-*`、`AC-*`、`TS-*` 编号保持稳定，不因拆分文档而重排。
-4. 新增独立业务域时，优先在 `docs/prd/modules/` 下新增模块 PRD，并同步更新本总览。
+4. 新增桌面端独立业务域时，优先在 `prd/pc/modules/` 下新增模块 PRD，并同步更新本总览；移动端需求独立维护在 `prd/mob/`。
 5. 不允许在 PRD 中写入真实密钥、真实数据库连接串、密码哈希、token 等敏感信息。
 
 ---
@@ -70,8 +72,10 @@
 | 好友管理 | 维护好友关系，支持好友备注、标签、删除好友、拉黑/解除拉黑，并同步影响通讯录和消息发送权限 | P0/P1 | [协同办公_PRD_好友管理.md](modules/协同办公_PRD_好友管理.md) |
 | 好友消息 | 已互为好友的用户可进入单聊会话、发送文本、图片、表情、视频、文件、压缩文件消息，查看消息列表，通过右键菜单复制、粘贴、转发、引用消息，并处理空消息、超长消息、超大附件、登录态失效和非好友发送拦截 | P0 | [协同办公_PRD_好友消息.md](modules/协同办公_PRD_好友消息.md) |
 | 群聊 | 创建群聊、邀请好友入群、查看成员列表、发送群消息、普通成员退群、群主移除成员和解散群聊 | P0/P1 | [协同办公_PRD_群聊.md](modules/协同办公_PRD_群聊.md) |
+| 实时通讯 | 使用 WebSocket 建立已鉴权长连接，支持单聊和群聊实时收发、发送确认、去重、自动重连、漏消息补拉和会话摘要更新 | P0/P1 | [协同办公_PRD_实时通讯.md](modules/协同办公_PRD_实时通讯.md) |
 | 群公告 | 群主发布、编辑和删除群公告，群成员查看最新公告和公告历史，并处理权限与异常反馈 | P0/P1 | [协同办公_PRD_群公告.md](modules/协同办公_PRD_群公告.md) |
 | 群文件 | 群成员查看、上传和下载群共享文件，上传者和群主删除群文件，并复用附件安全校验 | P0/P1 | [协同办公_PRD_群文件.md](modules/协同办公_PRD_群文件.md) |
+| 共享协作文档 | 单聊和群聊上传 XLSX、逐人授予查看/编辑权限、发送文档卡片、浏览器内嵌并多人协同编辑，后台保留版本 | P0/P1 | [协同办公_PRD_共享协作文档.md](modules/协同办公_PRD_共享协作文档.md) |
 | 会话列表与消息通知 | 聚合单聊和群聊最近会话，展示最后消息、未读数、置顶、免打扰和通知状态，支持打开会话、标记已读、删除会话入口和新消息提醒 | P0/P1 | [协同办公_PRD_会话列表与消息通知.md](modules/协同办公_PRD_会话列表与消息通知.md) |
 | 会话分组 | 用户可创建私有会话分组、按分组筛选会话，并将单聊或群聊移动到指定分组 | P0/P1 | [协同办公_PRD_会话分组.md](modules/协同办公_PRD_会话分组.md) |
 | 全局消息搜索 | 支持跨单聊和群聊搜索历史消息，按会话、联系人/群聊、消息类型和时间范围筛选，并跳转到消息上下文 | P0/P1 | [协同办公_PRD_全局消息搜索.md](modules/协同办公_PRD_全局消息搜索.md) |
@@ -108,8 +112,10 @@
 | 好友管理 | 维护已建立或曾建立的好友关系，管理备注、标签、删除和黑名单状态 | 登录态、User、Friendship、FriendRelationSetting、FriendTag、Conversation | 隐私设置、关系审计、批量标签 |
 | 好友消息 | 让已互为好友的用户在单聊会话中发送和查看文本、图片、表情、视频、文件、压缩文件消息 | 登录态、User、Friendship、Conversation、Message、MessageAttachment | 消息编辑、自定义表情包 |
 | 群聊 | 让多个群成员在同一群会话中协作沟通，支持基础成员管理和群消息 | 登录态、User、Friendship、FriendRelationSetting、Group、GroupMember、Conversation、Message、MessageAttachment | 群管理员、群禁言、群二维码 |
+| 实时通讯 | 让在线用户无需刷新即可可靠收发单聊和群聊消息，并在网络恢复后补齐遗漏消息 | 登录态、AuthSession、Conversation、GroupMember、Message、好友消息、群聊、会话列表 | 在线状态、输入中提示、跨实例广播 |
 | 群公告 | 让群主向群成员发布重要通知，群成员可查看最新公告和公告历史 | 登录态、User、Group、GroupMember、GroupAnnouncement | 公告确认回执、富文本公告、群管理员发布公告 |
 | 群文件 | 让群成员集中管理群共享文件，支持上传、查看、下载和权限删除 | 登录态、User、Group、GroupMember、MessageAttachment、GroupFile | 文件夹、在线预览、容量配额、附件正文搜索 |
+| 共享协作文档 | 让单聊或群聊成员共同编辑同一份表格，并由上传者逐人控制查看和编辑权限 | 登录态、Conversation、GroupMember、Message、MessageAttachment、SharedDocument、在线 Office 服务 | DOCX、用户可见版本恢复、容量配额 |
 | 会话列表与消息通知 | 让用户在主页面快速识别最近沟通、未读消息和提醒优先级，并从通知或列表回到单聊/群聊 | 登录态、User、Conversation、Message、ConversationUserState、NotificationPreference | 多端同步、系统通知中心 |
 | 会话分组 | 让用户按项目、客户或工作习惯整理自己的单聊和群聊会话 | 登录态、User、Conversation、ConversationUserState、ConversationGroup | 多级分组、智能分组、分组颜色和图标 |
 | 全局消息搜索 | 让用户跨单聊和群聊找回历史消息，并从搜索结果跳转到会话上下文 | 登录态、User、Conversation、Message、MessageAttachment、GroupMember、Friendship、SearchQuery、SearchResult | 附件正文搜索 |
@@ -156,6 +162,10 @@
 | `/conversations/direct` | POST | 需要 | 根据好友用户 ID 获取或创建一对一会话，非好友关系不得创建 | REQ-MESSAGE-001、REQ-MESSAGE-002、REQ-MESSAGE-006 |
 | `/conversations/{conversationId}/messages` | GET | 需要 | 分页获取当前用户有权限访问的会话消息列表 | REQ-MESSAGE-003、REQ-MESSAGE-006 |
 | `/conversations/{conversationId}/messages` | POST | 需要 | 在当前用户有权限访问的一对一会话中发送文本、图片、表情、语音、视频、文件或压缩文件消息，支持携带引用消息 ID | REQ-MESSAGE-004、REQ-MESSAGE-005、REQ-MESSAGE-006、REQ-MESSAGE-007、REQ-MESSAGE-010、REQ-VOICE-004 |
+| WebSocket `/realtime` | CONNECT | 需要 | 建立用户级实时通讯连接，执行登录态鉴权、连接恢复和用户通道绑定 | REQ-REALTIME-001、REQ-REALTIME-002、REQ-REALTIME-006 |
+| WebSocket `message:send` | EVENT | 需要 | 发送并持久化单聊文本、表情、引用或转发消息，返回服务端确认并向在线参与者推送 | REQ-REALTIME-003、REQ-REALTIME-005 |
+| WebSocket `group-message:send` | EVENT | 需要 | 发送并持久化群文本消息，向全部在线有效成员推送 | REQ-REALTIME-004、REQ-REALTIME-005 |
+| WebSocket `message:new` | EVENT | 需要 | 向在线客户端推送新单聊或群聊消息，并触发会话摘要更新 | REQ-REALTIME-003、REQ-REALTIME-004、REQ-REALTIME-008 |
 | `/message-attachments` | POST | 需要 | 上传图片、视频、文件或压缩文件附件，返回可用于发送消息的附件引用 | REQ-MESSAGE-007、REQ-MESSAGE-008、REQ-MESSAGE-009 |
 | `/voice-attachments` | POST | 需要 | 上传或保存录制完成的语音附件，返回可用于发送语音消息的附件引用和时长信息 | REQ-VOICE-002、REQ-VOICE-004、REQ-VOICE-007 |
 | `/messages/{messageId}/forward` | POST | 需要 | 将当前用户有权访问的消息转发给指定好友会话 | REQ-MESSAGE-006、REQ-MESSAGE-010 |
@@ -180,6 +190,12 @@
 | `/groups/{groupId}/files` | POST | 需要 | 群成员上传或登记群文件 | REQ-GFILE-003、REQ-GFILE-006、REQ-GFILE-007 |
 | `/groups/{groupId}/files/{fileId}` | GET | 需要 | 获取群文件详情或下载信息 | REQ-GFILE-004、REQ-GFILE-006 |
 | `/groups/{groupId}/files/{fileId}` | DELETE | 需要 | 上传者或群主删除群文件 | REQ-GFILE-005、REQ-GFILE-006、REQ-GFILE-007 |
+| `/conversations/{conversationId}/shared-documents` | POST | 需要 | 上传者使用已安全校验的 XLSX 创建共享文档、逐人授权并发送消息卡片 | REQ-SDOC-001、REQ-SDOC-002、REQ-SDOC-003 |
+| `/shared-documents/{documentId}` | GET | 需要 | 获取当前用户有权查看的共享文档卡片和权限信息 | REQ-SDOC-003、REQ-SDOC-004、REQ-SDOC-007 |
+| `/shared-documents/{documentId}/editor-config` | POST | 需要 | 校验会话成员和文档权限后生成短时有效的内嵌编辑配置 | REQ-SDOC-004、REQ-SDOC-005、REQ-SDOC-010 |
+| `/shared-documents/{documentId}/permissions` | PUT | 需要 | owner 批量调整 viewer/editor 或撤销权限 | REQ-SDOC-002、REQ-SDOC-007、REQ-SDOC-008 |
+| `/shared-documents/{documentId}` | DELETE | 需要 | owner 逻辑删除共享文档、撤销权限并停止在线会话 | REQ-SDOC-009、REQ-SDOC-010 |
+| `/internal/onlyoffice/callback/{documentId}` | POST | 服务 JWT | 接收在线 Office 保存状态并幂等持久化后台版本 | REQ-SDOC-006、REQ-SDOC-010 |
 | `/conversations` | GET | 需要 | 获取当前用户最近会话列表，聚合单聊和群聊的最后消息、未读数、置顶、免打扰和会话可见状态 | REQ-CONVERSATION-001、REQ-CONVERSATION-002、REQ-CONVERSATION-003、REQ-CONVERSATION-008 |
 | `/conversations/{conversationId}/read` | POST | 需要 | 将当前用户有权访问的会话标记为已读，并更新未读数和最后已读消息 | REQ-CONVERSATION-004、REQ-CONVERSATION-008 |
 | `/conversations/{conversationId}/visibility` | PATCH | 需要 | 删除或恢复当前用户视角下的会话列表项，不删除实际消息记录 | REQ-CONVERSATION-005、REQ-CONVERSATION-008 |
@@ -595,6 +611,45 @@
 
 约束：只有 active 群成员可以查看、上传和下载群文件；上传者和群主可以删除群文件；文件必须通过附件安全规则后才可进入 `active` 状态。
 
+### 7.21 SharedDocument
+
+| 字段 | 类型 | 说明 | 约束 |
+|---|---|---|---|
+| id | string | 共享文档唯一标识 | 主键 |
+| conversationId | string | 来源会话 | 外键，关联 Conversation |
+| ownerId | string | 上传者/所有者 | 外键，关联 User |
+| sourceAttachmentId | string | 初始安全附件 | 外键，关联 MessageAttachment |
+| title | string | 文档标题 | 必填 |
+| format | enum | `xlsx` / `docx` | 本期仅允许 `xlsx` |
+| status | enum | `active` / `deleted` / `blocked` | 必填 |
+| currentVersionId | string | 当前后台版本 | 外键，关联 SharedDocumentVersion |
+| currentDocumentKey | string | 当前协同编辑会话 key | 同一有效会话一致，最终保存后更新 |
+| createdAt / updatedAt / deletedAt | datetime | 生命周期时间 | deletedAt 可选 |
+
+### 7.22 SharedDocumentPermission
+
+| 字段 | 类型 | 说明 | 约束 |
+|---|---|---|---|
+| documentId | string | 共享文档 ID | 与 userId 唯一 |
+| userId | string | 被授权用户 ID | 必须是来源会话成员 |
+| role | enum | `viewer` / `editor` | owner 权限由文档所有权派生 |
+| grantedBy | string | 授权人 ID | 本期必须为 owner |
+| grantedAt / revokedAt | datetime | 授权生命周期 | revokedAt 可选 |
+
+### 7.23 SharedDocumentVersion
+
+| 字段 | 类型 | 说明 | 约束 |
+|---|---|---|---|
+| id | string | 后台版本 ID | 主键 |
+| documentId | string | 共享文档 ID | 外键 |
+| versionNo | number | 递增版本号 | documentId + versionNo 唯一 |
+| objectKey | string | 私有对象存储键 | 不向普通客户端返回 |
+| fileSize / sha256 | number / string | 文件完整性元数据 | 必填 |
+| source | enum | `upload` / `final_save` / `force_save` | 标记版本来源 |
+| createdAt | datetime | 创建时间 | 必填 |
+
+约束：共享文档只允许 owner 管理权限；viewer/editor 还必须持续满足当前会话成员条件。后台版本不可由普通用户枚举或直接下载。
+
 ---
 
 ## 8. 全局权限规则
@@ -649,6 +704,11 @@
 | 查看 / 下载群文件 | 否 | 否 | 是，仅 active 群成员可查看和下载本群文件 | 否 |
 | 上传群文件 | 否 | 否 | 是，仅 active 群成员可上传，且必须通过附件安全校验 | 否 |
 | 删除群文件 | 否 | 否 | 是，仅上传者或群主可删除 | 否 |
+| 创建共享表格 | 否 | 否 | 是，仅可在有发送权限的单聊或 active 群聊中创建 | 否 |
+| 查看共享文档 | 否 | 否 | 是，需 viewer/editor/owner 权限且持续满足会话成员条件 | 否 |
+| 编辑共享文档 | 否 | 否 | 是，仅 owner/editor 可编辑，viewer 只读 | 否 |
+| 管理共享文档权限 | 否 | 否 | 是，仅 owner 可在当前会话成员范围内授权或撤权 | 否 |
+| 删除共享文档 | 否 | 否 | 是，仅 owner 可删除并撤销全部非 owner 权限 | 否 |
 | 查看会话列表 | 否 | 否 | 是，仅可查看自己参与且未隐藏的会话 | 否 |
 | 标记会话已读 | 否 | 否 | 是，仅可标记自己有权访问的会话 | 否 |
 | 删除会话列表项 | 否 | 否 | 是，仅影响自己的会话列表可见性，不删除消息 | 否 |
@@ -725,6 +785,13 @@
 | 群文件 | 上传中 | 文件上传并执行安全校验 | 已上传 / 上传失败 / 安全拦截 |
 | 群文件 | 已上传 | 文件进入群文件列表 | 下载中 / 删除确认中 |
 | 群文件 | 已删除 | 上传者或群主删除文件 | 普通成员不可见 |
+| 共享文档 | 待上传 | 用户选择 XLSX | 上传中 / 校验失败 |
+| 共享文档 | 扫描中 | 文件上传完成 | 可共享 / 已拦截 |
+| 共享文档 | active | owner 完成授权并发送消息 | editing / viewing / deleted / blocked |
+| 共享文档 | editing | owner/editor 打开内嵌页面 | saving / disconnected |
+| 共享文档 | viewing | viewer 打开内嵌页面 | closed / forbidden |
+| 共享文档 | saving | 在线 Office 服务组装文件并回调 | saved / save_failed |
+| 共享文档 | deleted | owner 删除或撤回共享消息 | 非 owner 权限撤销 / 在线会话停止 |
 | 消息 | 编辑中 | 用户在消息输入框输入文本 | 发送中 / 已清空 |
 | 消息 | 发送中 | 用户提交文本消息 | 已发送 / 发送失败 |
 | 消息 | 已发送 | 服务端保存成功并返回消息记录 | 已发送 |
@@ -801,6 +868,7 @@
 18. 语音消息录制必须获得麦克风权限；语音附件上传、播放和下载必须校验当前用户对消息的可见权限，不得暴露可绕过鉴权的音频直链。
 19. 搜索历史接口只能返回、保存、删除和清空当前用户自己的历史；搜索关键词和筛选条件不得写入公开日志、通知内容或其他用户可见数据。
 20. 搜索结果导出必须复用全局消息搜索权限过滤；导出文件不得包含无权消息、已撤回原文、当前用户已隐藏消息、内部附件地址、token、密码或服务端内部字段。
+21. WebSocket 连接和每次通讯事件都必须绑定已校验的当前用户身份；不得信任客户端传入的发送者 ID，不得向非会话参与者或非 active 群成员广播消息。
 
 ### 10.2 性能
 
@@ -830,6 +898,9 @@
 | 会话移动到分组 API 响应 | <= 500ms |
 | 未读数刷新 | 新消息到达后 <= 1 秒内刷新本地展示 |
 | 消息通知触达 | 新消息保存成功后 <= 2 秒内触达在线用户 |
+| WebSocket 连接建立 | 正常网络下登录后 <= 2 秒建立已鉴权连接 |
+| 实时消息触达 | 消息持久化成功后 <= 1 秒触达同地域在线接收方 |
+| 自动重连 | 网络恢复后首次重连尝试 <= 2 秒，连续失败采用有上限退避 |
 | 消息搜索响应 | 默认条件下 20 条结果 <= 1 秒 |
 | 搜索结果跳转 | 从点击结果到会话上下文可见 <= 1 秒 |
 | 搜索历史加载 | 最近 20 条搜索历史 <= 500ms |
@@ -853,6 +924,7 @@
 12. 会话分组的空分组、空会话、创建失败、重名、删除确认、移动失败和无权限状态必须有明确反馈。
 13. 搜索历史的空列表、加载失败、删除失败、清空失败和无权限状态必须有明确反馈；清空全部必须二次确认。
 14. 搜索结果导出的无结果、结果过多、生成中、生成失败、登录过期和权限不足状态必须有明确反馈，并保留当前搜索条件和导出设置。
+15. 实时连接必须提供连接中、已连接、重连中和失败状态；重连后必须补拉遗漏消息并按服务端消息 ID 去重，发送失败时不得清空用户输入。
 
 ---
 
@@ -1001,6 +1073,14 @@
 | REQ-MESSAGE-008 | 好友消息 | 展示不同消息类型 | 消息列表按类型展示文本、图片、表情、视频、文件和压缩文件，并提供必要预览或下载入口 | AC-MESSAGE-015、AC-MESSAGE-016 | TS-MESSAGE-014、TS-MESSAGE-015 |
 | REQ-MESSAGE-009 | 好友消息 | 限制可发送文件范围 | 系统按类型限制大小、扩展名和 MIME，压缩文件仅允许安全格式 | AC-MESSAGE-017 至 AC-MESSAGE-019 | TS-MESSAGE-016、TS-MESSAGE-017 |
 | REQ-MESSAGE-010 | 好友消息 | 使用聊天右键操作菜单 | 用户可在聊天框中通过鼠标右键弹出操作菜单，对消息执行复制、转发、引用，并在输入框执行粘贴 | AC-MESSAGE-020 至 AC-MESSAGE-025 | TS-MESSAGE-019 至 TS-MESSAGE-023 |
+| REQ-REALTIME-001 | 实时通讯 | 登录后建立实时通道 | 客户端建立可复用的 WebSocket 长连接 | AC-REALTIME-001 | TS-REALTIME-001 |
+| REQ-REALTIME-002 | 实时通讯 | 安全使用实时通讯 | 连接和事件复用登录态鉴权，失效后拒绝并断开 | AC-REALTIME-002 | TS-REALTIME-001、TS-REALTIME-008 |
+| REQ-REALTIME-003 | 实时通讯 | 实时收发单聊消息 | 单聊消息持久化后在线双方无需刷新即可收到 | AC-REALTIME-003 | TS-REALTIME-002、TS-REALTIME-008 |
+| REQ-REALTIME-004 | 实时通讯 | 实时收发群聊消息 | 群消息持久化后推送给全部在线有效成员 | AC-REALTIME-004、AC-REALTIME-005 | TS-REALTIME-003、TS-REALTIME-008 |
+| REQ-REALTIME-005 | 实时通讯 | 获得可靠发送结果 | 以服务端消息 ID 确认并去重，避免重复展示 | AC-REALTIME-003、AC-REALTIME-004、AC-REALTIME-006 | TS-REALTIME-002 至 TS-REALTIME-004 |
+| REQ-REALTIME-006 | 实时通讯 | 断线后恢复沟通 | 自动重连并补拉断线期间遗漏消息 | AC-REALTIME-007 | TS-REALTIME-005 |
+| REQ-REALTIME-007 | 实时通讯 | 识别连接和发送状态 | 页面展示连接、重连和失败状态，失败内容可重试 | AC-REALTIME-008 | TS-REALTIME-006 |
+| REQ-REALTIME-008 | 实时通讯 | 实时看到会话变化 | 新消息更新会话摘要、更新时间和排序 | AC-REALTIME-009 | TS-REALTIME-007 |
 | REQ-GROUP-001 | 群聊 | 找到群聊入口 | 用户可从主页面或通讯录进入群聊入口 | AC-GROUP-001 | TS-GROUP-001 |
 | REQ-GROUP-002 | 群聊 | 创建群聊 | 用户选择至少 2 位好友后创建群聊并成为群主 | AC-GROUP-002、AC-GROUP-003 | TS-GROUP-002、TS-GROUP-003 |
 | REQ-GROUP-003 | 群聊 | 进入群会话 | 群成员可在消息列表中打开群聊会话，非成员不可进入可发送状态 | AC-GROUP-004、AC-GROUP-005 | TS-GROUP-004、TS-GROUP-005 |
@@ -1026,6 +1106,17 @@
 | REQ-GFILE-005 | 群文件 | 删除群文件 | 上传者和群主可二次确认后删除群文件 | AC-GFILE-005 | TS-GFILE-005 |
 | REQ-GFILE-006 | 群文件 | 保护群文件权限 | 非成员不可查看或下载，普通成员不可删除他人文件 | AC-GFILE-006 | TS-GFILE-006 |
 | REQ-GFILE-007 | 群文件 | 处理异常和边界 | 覆盖上传失败、下载失败、文件不存在、安全扫描拦截、群已解散和登录态过期 | AC-GFILE-007 | TS-GFILE-007 |
+| REQ-SDOC-001 | 共享协作文档 | 上传共享表格 | 在有发送权限的单聊或群聊上传合法 XLSX | AC-SDOC-001、002 | TS-SDOC-001 |
+| REQ-SDOC-002 | 共享协作文档 | 逐人设置权限 | owner 为会话成员设置 viewer/editor | AC-SDOC-003、007 | TS-SDOC-002 |
+| REQ-SDOC-003 | 共享协作文档 | 发送共享文档消息 | 单聊或群聊实时展示文档卡片 | AC-SDOC-004 | TS-SDOC-003 |
+| REQ-SDOC-004 | 共享协作文档 | 浏览器内嵌打开 | 被授权用户在 IM 内嵌页面打开在线表格 | AC-SDOC-005 | TS-SDOC-004 |
+| REQ-SDOC-005 | 共享协作文档 | 多人共同编辑 | owner/editor 共同选中和修改同一 XLSX，viewer 只读 | AC-SDOC-006、007 | TS-SDOC-005 |
+| REQ-SDOC-006 | 共享协作文档 | 自动保存与后台版本 | 保存最新版并保留不可变后台版本 | AC-SDOC-008、009 | TS-SDOC-006 |
+| REQ-SDOC-007 | 共享协作文档 | 管理文档权限 | owner 调整或撤销权限，接收者不可转授权 | AC-SDOC-010 | TS-SDOC-002、007 |
+| REQ-SDOC-008 | 共享协作文档 | 成员变化联动 | 离群、被移除或群解散后立即失权 | AC-SDOC-011 | TS-SDOC-007 |
+| REQ-SDOC-009 | 共享协作文档 | 删除与撤回联动 | owner 删除或撤回后停止非 owner 访问 | AC-SDOC-012 | TS-SDOC-008 |
+| REQ-SDOC-010 | 共享协作文档 | 异常与边界反馈 | 上传、权限、编辑和保存异常均可观察与恢复 | AC-SDOC-002、013 | TS-SDOC-001、009 |
+| REQ-SDOC-011 | 共享协作文档 | 后续 DOCX 扩展 | 文档消息、权限和版本模型可复用到 DOCX | AC-SDOC-014 | TS-SDOC-010 |
 | REQ-CONVERSATION-001 | 会话列表与消息通知 | 查看最近沟通 | 主页面聚合展示当前用户的单聊和群聊最近会话 | AC-CONVERSATION-001、AC-CONVERSATION-002 | TS-CONVERSATION-001、TS-CONVERSATION-002 |
 | REQ-CONVERSATION-002 | 会话列表与消息通知 | 快速识别会话内容 | 会话项展示头像、名称、最后消息摘要、时间、会话类型和发送状态 | AC-CONVERSATION-003 | TS-CONVERSATION-003 |
 | REQ-CONVERSATION-003 | 会话列表与消息通知 | 关注未读消息 | 会话列表展示未读数，并按置顶、更新时间和未读状态排序 | AC-CONVERSATION-004、AC-CONVERSATION-005 | TS-CONVERSATION-004、TS-CONVERSATION-005 |
@@ -1113,6 +1204,7 @@
 | 群聊 | 新增群聊、群成员、群消息和群管理操作，正式扩展 Conversation 的 group 类型 | 回归创建群聊、邀请成员、成员列表、群消息发送、退群、移除成员、解散群聊、非成员访问和登录态过期 |
 | 群公告 | 新增群公告入口、最新公告、公告历史、群主发布编辑删除能力，依赖 Group 和 GroupMember 权限校验 | 回归群公告入口、最新公告展示、历史列表、发布编辑删除、普通成员越权、非成员访问、群解散和登录态过期 |
 | 群文件 | 新增群文件入口、文件列表、上传、下载和删除能力，复用 MessageAttachment 安全校验 | 回归群文件入口、列表分页、上传进度、文件安全拦截、下载权限、上传者/群主删除、普通成员越权、群解散和登录态过期 |
+| 共享协作文档 | 新增共享文档消息类型、逐人权限、内嵌在线 Office、保存回调和后台版本，并联动群成员变化 | 回归普通附件、单聊/群聊消息、WebSocket 去重、撤回/个人删除、群成员退出/移除/解散、对象存储与登录态 |
 | 会话列表与消息通知 | 新增最近会话聚合、未读数、置顶、免打扰、删除会话列表项和通知偏好，影响主页面会话入口、单聊和群聊消息到达后的反馈 | 回归主页面会话列表加载、打开会话、未读数清零、置顶排序、免打扰抑制通知、删除会话恢复、通知权限和登录态过期 |
 | 会话分组 | 新增用户私有会话分组、分组筛选、创建、重命名、删除和移动会话能力，影响主页面会话列表组织方式 | 回归分组入口、创建重命名删除、分组筛选、移动单聊/群聊、置顶排序、未读数、会话删除恢复、无权会话过滤和登录态过期 |
 | 全局消息搜索 | 新增跨单聊和群聊的消息检索、筛选和跳转定位能力，依赖 Message、Conversation、GroupMember、Friendship 权限校验 | 回归搜索入口、关键词搜索、类型/时间筛选、无结果、分页、结果跳转、无权会话过滤和登录态过期 |
